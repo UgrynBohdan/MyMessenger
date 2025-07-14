@@ -1,5 +1,6 @@
 import express from 'express'
 import dotenv from 'dotenv'
+dotenv.config()
 import contactsRouter from './routes/contacts.route'
 import loggerMiddleware from './middlewares/logger'
 import * as errorMiddlewares from './middlewares/error'

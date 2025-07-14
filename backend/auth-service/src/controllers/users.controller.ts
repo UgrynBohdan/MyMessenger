@@ -11,7 +11,8 @@ const PRIVATE_KEY = fs.readFileSync(path.join(__dirname, '../keys/private.pem'),
 interface User {
     id: number,
     name: string,
-    email: string
+    email: string,
+    role?: string
 }
 
 export async function selectAllUsers(req: Request, res: Response): Promise<void> {
@@ -28,11 +29,12 @@ export async function signInUser(req: Request, res: Response) {
 
     const hash_password = await bcrypt.hash(password, 10)
     const rows = await repositories.createUser(name, email, hash_password)
+    console.log(rows)
     
     const user: User = { id: rows.insertId, name, email }
 
     const token = jwt.sign(user, PRIVATE_KEY, { algorithm: 'RS256', expiresIn: '1h' })
-    res.status(201).json({ message: 'Користувача створено', token, user })
+    res.status(201).json({ token, user })
 }
 
 export async function logInUser(req: Request, res: Response) {
@@ -49,8 +51,10 @@ export async function logInUser(req: Request, res: Response) {
     const isValid = await bcrypt.compare(password, user.password);
     if (!isValid) return res.status(401).json({ message: 'Невірний пароль' });
 
-    const token = jwt.sign({ id: user.id, name: user.name, email: user.email }, PRIVATE_KEY, { algorithm: 'RS256', expiresIn: '1h' })
-    res.json({ token, user })
+    const userData: User = { id: user.id, name: user.name, email: user.email }
+
+    const token = jwt.sign(userData, PRIVATE_KEY, { algorithm: 'RS256', expiresIn: '1h' })
+    res.json({ token, userData })
 }
 
 export async function deleteUser(req: Request, res: Response): Promise<void> {

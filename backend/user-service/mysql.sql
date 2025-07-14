@@ -17,3 +17,12 @@ CREATE TABLE users (
 SELECT * FROM users
 
 SELECT * FROM contacts
+
+INSERT INTO contacts (user_id, contact_id) VALUES (1, 2)
+
+SELECT * FROM contacts WHERE id = 1
+
+DELETE FROM contacts WHERE id = 5
+
+ALTER TABLE contacts
+ADD UNIQUE KEY unique_user_contact (user_id, contact_id);
