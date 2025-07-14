@@ -1,0 +1,19 @@
+CREATE TABLE contacts (
+    id BIGINT AUTO_INCREMENT NOT NULL PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    contact_id BIGINT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users (id),
+    FOREIGN KEY (contact_id) REFERENCES users (id)
+);
+
+CREATE TABLE users (
+    id BIGINT AUTO_INCREMENT NOT NULL PRIMARY KEY,
+    name VARCHAR(128) NOT NULL,
+    email VARCHAR(128) NOT NULL UNIQUE,
+    password VARCHAR(128) NOT NULL,
+    role VARCHAR(64) NOT NULL DEFAULT 'user'
+)
+
+SELECT * FROM users
+
+SELECT * FROM contacts
