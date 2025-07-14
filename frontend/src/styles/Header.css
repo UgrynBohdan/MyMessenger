@@ -1,0 +1,27 @@
+* {
+    margin: 5px;
+}
+
+.disable {
+    color: black;
+}
+
+a.disable:hover {
+    color: inherit;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+}
+
+.logo {
+    height: 60px;
+    width: auto;
+    vertical-align: middle;
+}
+.logo:hover {
+    transform: scale(1.05);
+}
