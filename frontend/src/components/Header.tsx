@@ -10,15 +10,15 @@ function Header() {
             <div className='header'>
                 <img src={logo} className='logo' />
 
-                <div>
-                    {!(location.pathname === '/') ? <Link to="/" >Головна</Link> : <a className='disable'>Головна</a>}
-                    <Link to="/about">Про нас</Link>
-                    <Link to="/contact">Контакти</Link>
+                <div className='pagesUrls'>
+                    { (location.pathname !== '/') ? <Link to="/" >Головна</Link> : <a className='disable'>Головна</a> }
+                    { (location.pathname !== '/about') ? <Link to="/about">Про нас</Link> : <a className='disable'>Про нас</a> }
+                    { (location.pathname !== '/contact') ? <Link to="/contact">Контакти</Link> : <a className='disable'>Контакти</a> }
                 </div>
 
                 <div>
-                    <button>SingIn</button>
-                    <button>LogIn</button>
+                    <Link to='/signin'><button>SingIn</button></Link>
+                    <Link to='/login'><button>LogIn</button></Link>
                 </div>
             </div>
         </>
