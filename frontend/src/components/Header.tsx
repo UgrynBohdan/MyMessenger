@@ -1,9 +1,17 @@
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import logo from '../assets/logo.png'
 import '../styles/Header.css'
 
 function Header() {
     const location = useLocation()
+
+    const navigate = useNavigate()
+
+    const exitUser = () => {
+        console.log('Дані очищено!');
+        localStorage.clear()
+        navigate('/');
+    }
 
     return(
         <>
@@ -16,10 +24,14 @@ function Header() {
                     { (location.pathname !== '/contact') ? <Link to="/contact">Контакти</Link> : <a className='disable'>Контакти</a> }
                 </div>
 
-                <div>
-                    <Link to='/signin'><button>SingIn</button></Link>
-                    <Link to='/login'><button>LogIn</button></Link>
-                </div>
+                { localStorage.getItem('token') ?
+                    <button onClick={exitUser}>Вийти</button>
+                    :
+                    <div>
+                        <Link to='/signin'><button>SingIn</button></Link>
+                        <Link to='/login'><button>LogIn</button></Link>
+                    </div>
+                }
             </div>
         </>
     )

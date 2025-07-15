@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import '../styles/Auth.css'
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
 function SignIn() {
 
@@ -9,10 +10,14 @@ function SignIn() {
     const [userPassword, setUserPassword] = useState('')
     const [passwordConfirm, setPasswordConfirm] = useState('')
 
+    const [errorMessage, setErrorMessage] = useState('')
+
+    const navigate = useNavigate()
+
     const signIn = (e: React.FormEvent) => {
         e.preventDefault();
         if (userPassword !== passwordConfirm) {
-            alert('Паролі не співпадають!');
+            setErrorMessage('Паролі не співпадають!');
             return;
         }
 
@@ -24,10 +29,20 @@ function SignIn() {
 
         const authServiceUrl = import.meta.env.VITE_AUTH_SERVICE_URL
         axios.post(`${authServiceUrl}/users/signin`, userData)
-        .then(res => console.log('✅ Успішно:', res.data))
+        .then(res => {
+            localStorage.setItem('token', res.data.token)
+            localStorage.setItem('user', JSON.stringify(res.data.user));
+
+            console.log('✅ Реєстрація успішна:', res.data)
+
+            navigate('/')
+        })
         .catch(err => {
             if (err.response) {
                 console.error('❌ Помилка сервера:', err.response.data);
+                if (err.response.data.message.startsWith('Duplicate entry ')) {
+                    setErrorMessage(`Користувач з поштою '${userEmail}' вже існує!`)
+                }
             } else {
                 console.error('❌ Мережева помилка:', err.message);
             }
@@ -65,6 +80,10 @@ function SignIn() {
                     />
                     <button type="submit">Зареєструватися</button>
                 </form>
+                { errorMessage !== '' ?
+                    <p className='error'>{errorMessage}</p> :
+                    <></>
+                }
              </div>
         </>
     )

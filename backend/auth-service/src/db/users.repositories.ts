@@ -13,6 +13,7 @@ export async function createUser(name: string, email: string, password: string):
         [name, email, password]
     )
     return rows
+
 }
 
 export async function selectUser(email: string): Promise<QueryResult> {
