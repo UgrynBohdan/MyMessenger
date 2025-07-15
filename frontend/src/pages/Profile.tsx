@@ -3,6 +3,7 @@ import Header from "../components/Header"
 import '../styles/Profile.css'
 import { useNavigate } from "react-router-dom"
 import axios from "axios"
+import { jwtDecode } from 'jwt-decode'
 
 function Profile() {
     const navigate = useNavigate()
@@ -30,7 +31,8 @@ function Profile() {
     }, [])
     if (isChecking) return null;
 
-    
+    const token = localStorage.getItem('token')
+    const user: any = jwtDecode(token as string)
 
     return (
         <>
@@ -38,10 +40,10 @@ function Profile() {
 
             <div className="profile">
                 <div className="left">
-                    <div className="userInfo">Верхній блок</div>
-                    <div className="contacts">Нижній блок</div>
+                    <div className="userInfo">{user.name}</div>
+                    <div className="contacts">Контакти користувача</div>
                 </div>
-                <div className="chat">Основна частина</div>
+                <div className="chat">Чат користувача з контактом</div>
             </div>
         </>
     )
