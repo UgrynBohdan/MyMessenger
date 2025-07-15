@@ -21,7 +21,7 @@ function Header() {
                 <div className='pagesUrls'>
                     { (location.pathname !== '/') ? <Link to="/" >Головна</Link> : <a className='disable'>Головна</a> }
                     { (location.pathname !== '/about') ? <Link to="/about">Про нас</Link> : <a className='disable'>Про нас</a> }
-                    { (location.pathname !== '/contact') ? <Link to="/contact">Контакти</Link> : <a className='disable'>Контакти</a> }
+                    { (location.pathname !== '/profile') ? <Link to="/profile">Профіль</Link> : <a className='disable'>Профіль</a> }
                 </div>
 
                 { localStorage.getItem('token') ?

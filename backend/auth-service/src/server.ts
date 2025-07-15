@@ -28,8 +28,8 @@ app.use(router)
 import { Request, Response } from 'express'
 import authMiddleware from './middlewares/auth';
 
-app.post('/test/jwt/verify', authMiddleware, (req: Request, res: Response) => {
-    res.json({ isValid: 'OK' })
+app.get('/verify', authMiddleware, (req: Request, res: Response) => {
+    res.json({ OK: 'OK' })
 })
 // TEST
 
