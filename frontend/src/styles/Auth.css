@@ -1,0 +1,43 @@
+.register-cube {
+  max-width: 350px;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 16px; /* Закруглені краї */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Тінь */
+  text-align: center;
+
+  /* Центрування */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.register-cube h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.register-cube input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.register-cube button {
+  width: 100%;
+  padding: 10px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.register-cube button:hover {
+  background-color: #0056b3;
+}
