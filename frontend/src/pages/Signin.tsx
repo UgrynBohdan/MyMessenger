@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import '../styles/Auth.css'
 import axios from 'axios';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 function SignIn() {
 
@@ -35,7 +35,7 @@ function SignIn() {
 
             console.log('✅ Реєстрація успішна:', res.data)
 
-            navigate('/')
+            navigate('/profile')
         })
         .catch(err => {
             if (err.response) {
@@ -80,10 +80,13 @@ function SignIn() {
                     />
                     <button type="submit">Зареєструватися</button>
                 </form>
+
                 { errorMessage !== '' ?
                     <p className='error'>{errorMessage}</p> :
                     <></>
                 }
+
+                <Link to='/login'><button>LogIn</button></Link>
              </div>
         </>
     )

@@ -1,6 +1,6 @@
 import { useState } from "react"
 import axios from "axios"
-import { useNavigate } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 
 
 function LogIn() {
@@ -27,7 +27,7 @@ function LogIn() {
 
             console.log('✅ Реєстрація успішна:', res.data)
 
-            navigate('/')
+            navigate('/profile')
         }).catch(err => {
             if (err.response) {
                 console.error('❌ Помилка сервера:', err.response.data)
@@ -58,13 +58,15 @@ function LogIn() {
                         placeholder="Пароль"
                         required
                     />
-                    <button type="submit">Зареєструватися</button>
+                    <button type="submit">Війти</button>
                 </form>
+
                 { errorMessage !== '' ?
                     <p className="error">{errorMessage}</p>
                     :
                     <></>
                 }
+                <Link to='/signin'><button>SingIn</button></Link>
              </div>
         </>
     )

@@ -9,3 +9,11 @@ CREATE TABLE users (
 );
 
 SELECT * FROM users
+
+SELECT * FROM contacts
+
+DELETE FROM contacts WHERE user_id = 1;
+
+DELETE FROM users WHERE id = 1;
+
+INSERT INTO contacts (user_id, contact_id) VALUES (32, 7)

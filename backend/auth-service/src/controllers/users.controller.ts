@@ -62,7 +62,7 @@ export async function logInUser(req: Request, res: Response) {
 }
 
 export async function deleteUser(req: Request, res: Response): Promise<void> {
-    await repositories.deleteUser(req.body.email)
+    await repositories.deleteUser((req as any).user.id)
     res.json({ message: 'Користувача видалено' })
 }
 
