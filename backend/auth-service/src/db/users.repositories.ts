@@ -24,5 +24,5 @@ export async function selectUser(email: string): Promise<QueryResult> {
 export async function deleteUser(id: number): Promise<void> {
     const [rows1] = await pool.execute(`DELETE FROM contacts WHERE user_id = ?`, [id])
     const [rows2] = await pool.execute(`DELETE FROM users WHERE id = ?`, [id])
-    console.log(rows1, rows2)
+    // console.log(rows1, rows2)
 }
