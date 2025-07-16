@@ -11,8 +11,18 @@ export async function selectUserContacts(user_id: number): Promise<QueryResult> 
     return rows
 }
 
-export async function createNewContact(user1_id: number, user2_id: number): Promise<QueryResult> {
-    const [rows] = await pool.execute(`INSERT INTO contacts (user_id, contact_id) VALUES (?, ?)`, [user1_id, user2_id])
+export async function createNewContact(user1_id: number, user2_email: number): Promise<QueryResult> {
+    const [user2_id] = await pool.execute(`SELECT id FROM users WHERE email = ?`, [user2_email])
+    
+    if (!(user2_id as any)[0]) {
+        throw new Error('Такого користувача не існує!')
+    }
+
+    if (user1_id === (user2_id as any)[0].id) {
+        throw new Error('Користувач не може мати контакт з собою!')
+    }
+
+    const [rows] = await pool.execute(`INSERT INTO contacts (user_id, contact_id) VALUES (?, ?)`, [user1_id, (user2_id as any)[0].id])
     return rows
 }
 

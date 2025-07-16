@@ -1,6 +1,7 @@
 import express from 'express'
 import dotenv from 'dotenv'
 dotenv.config()
+import cors from 'cors'
 import contactsRouter from './routes/contacts.route'
 import loggerMiddleware from './middlewares/logger'
 import * as errorMiddlewares from './middlewares/error'
@@ -8,6 +9,7 @@ import * as errorMiddlewares from './middlewares/error'
 dotenv.config()
 const app = express()
 app.use(express.json())
+app.use(cors())
 app.use(loggerMiddleware)
 
 app.use(contactsRouter)

@@ -34,8 +34,8 @@ export async function signInUser(req: Request, res: Response) {
     const user: User = { id: rows.insertId, name }
 
     const token = jwt.sign(user, PRIVATE_KEY, { algorithm: 'RS256', expiresIn: '1h' })
-    // res.status(201).json({ token, user })
-    res.status(201).json({ token })
+    res.status(201).json({ token, user })
+    // res.status(201).json({ token })
 }
 
 export async function logInUser(req: Request, res: Response) {
@@ -57,8 +57,8 @@ export async function logInUser(req: Request, res: Response) {
 
 
     const token = jwt.sign(userData, PRIVATE_KEY, { algorithm: 'RS256', expiresIn: '1h' })
-    // res.json({ token, userData })
-    res.json({ token })
+    res.json({ token, user: userData })
+    // res.json({ token })
 }
 
 export async function deleteUser(req: Request, res: Response): Promise<void> {

@@ -11,6 +11,6 @@ export async function getUserContacts(req: Request, res: Response) {
 }
 
 export async function postNewContacts(req: Request, res: Response) {
-    const rows = await repository.createNewContact((req as any).user.id, req.body.contact_id)
+    const rows = await repository.createNewContact((req as any).user.id, req.body.contact_email)
     res.json({ rows })
 }

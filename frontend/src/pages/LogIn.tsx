@@ -24,6 +24,7 @@ function LogIn() {
         axios.post(`${authServiceUrl}/users/login`, userData)
         .then(res => {
             localStorage.setItem('token', res.data.token)
+            localStorage.setItem('user', JSON.stringify(res.data.user))
 
             console.log('✅ Реєстрація успішна:', res.data)
 
