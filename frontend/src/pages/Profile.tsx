@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom"
 import axios from "axios"
 import { jwtDecode } from 'jwt-decode'
 import Contacts from "../components/Contacts"
+import Chat from "../components/Chat"
 
 function Profile() {
     const navigate = useNavigate()
@@ -44,7 +45,8 @@ function Profile() {
                     <div className="userInfo">{user.name}</div>
                     <div className="contacts"><Contacts /></div>
                 </div>
-                <div className="chat">Чат користувача з контактом</div>
+                
+                <Chat />
             </div>
         </>
     )
