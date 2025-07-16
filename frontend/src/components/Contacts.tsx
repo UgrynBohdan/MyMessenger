@@ -3,19 +3,22 @@ import '../styles/Contacts.css'
 import axios from "axios"
 
 function Contacts() {
-
-    useEffect(() => {
-        
-    }, [])
+    const token = localStorage.getItem('token')
+    const userServiceUrl = import.meta.env.VITE_USER_SERVICE_URL
 
     const [emailNewContact, setEmailNewContact] = useState('')
+
+    interface IUserContacts {
+        contact_id: number,
+        name: string
+    }
+    const [userContacts, setUserContacts] = useState<IUserContacts[]>([])
+
     const [errorNewContact, setErrorNewContact] = useState('')
+    const [reloadContacts, setReloadContacts] = useState(false)
 
     const addUser = (e: React.FormEvent) => {
         e.preventDefault()
-
-        const token = localStorage.getItem('token')
-        const userServiceUrl = import.meta.env.VITE_USER_SERVICE_URL
         
         const postData = {
             contact_email: emailNewContact
@@ -26,6 +29,7 @@ function Contacts() {
         .then((res) => {
             console.log('✅ Контакт додано', res.data)
             setErrorNewContact('')
+            setReloadContacts(prev => !prev); // перезапускає useEffect
         })
         .catch((err) => {
             if (err.response) {
@@ -41,6 +45,21 @@ function Contacts() {
         })
     }
 
+    useEffect(() => {
+        axios.get(`${userServiceUrl}/contacts`, { headers: { Authorization: `Bearer ${token}` } })
+        .then((res) => {
+            console.log('✅ Контакти отримано', res.data)
+            setUserContacts(res.data.rows)
+        })
+        .catch((err) => {
+            if (err.response) {
+                console.error('❌ Помилка сервера:', err.response.data);
+            } else {
+                console.error('❌ Мережева помилка:', err.message);
+            }
+        })
+    }, [reloadContacts])
+
     return (
         <div className="contacts">
             <form className="addNewContact" onSubmit={addUser}>
@@ -54,6 +73,15 @@ function Contacts() {
                     <></>
                 }
             </form>
+            
+            <div className="contactsList">
+                {userContacts.map(contact => (
+                    <button key={contact.contact_id} className="contactCard">
+                        <p></p>
+                        <h3 className="contactCardName">{contact.name}</h3>
+                    </button>
+                ))}
+            </div>
 
             
 

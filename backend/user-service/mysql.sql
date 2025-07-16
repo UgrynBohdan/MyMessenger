@@ -27,3 +27,9 @@ DELETE FROM contacts WHERE id = 5
 
 ALTER TABLE contacts
 ADD UNIQUE KEY unique_user_contact (user_id, contact_id);
+
+SELECT contacts.id as contact_id, users.name
+FROM contacts
+    JOIN users ON contacts.contact_id = users.id
+WHERE
+    contacts.user_id = 33
