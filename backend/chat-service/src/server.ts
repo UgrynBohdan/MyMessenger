@@ -4,10 +4,12 @@ import express from 'express'
 import messagesRouter from './routes/messages.route'
 import loggerMiddleware from './middlewares/logger'
 import * as errorsMiddleware from './middlewares/error'
+import cors from 'cors'
 
 const app = express()
 app.use(express.json())
 app.use(loggerMiddleware)
+app.use(cors())
 
 app.use(messagesRouter)
 

@@ -33,9 +33,6 @@ function LogIn() {
             if (err.response) {
                 console.error('❌ Помилка сервера:', err.response.data)
                 setErrorMessage(err.response.data.message)
-                // if (err.response.data.message.startsWith('Duplicate entry ')) {
-                //     setErrorMessage(`Користувач з поштою '${userEmail}' вже існує!`)
-                // }
             } else {
                 console.error('❌ Мережева помилка:', err.message)
             }

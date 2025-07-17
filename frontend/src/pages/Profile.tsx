@@ -3,13 +3,14 @@ import Header from "../components/Header"
 import '../styles/Profile.css'
 import { useNavigate } from "react-router-dom"
 import axios from "axios"
-import { jwtDecode } from 'jwt-decode'
 import Contacts from "../components/Contacts"
 import Chat from "../components/Chat"
 
 function Profile() {
     const navigate = useNavigate()
     const [isChecking, setIsChecking] = useState(true)
+    const [selectedContact, setSelectedContact] = useState<IUserContacts | null>(null)
+    const user = JSON.parse(localStorage.getItem('user') as string)
 
     useEffect(() => {
         const token = localStorage.getItem('token')
@@ -33,9 +34,6 @@ function Profile() {
     }, [])
     if (isChecking) return null;
 
-    const token = localStorage.getItem('token')
-    const user: any = jwtDecode(token as string)
-
     return (
         <>
             <Header />
@@ -43,10 +41,10 @@ function Profile() {
             <div className="profile">
                 <div className="left">
                     <div className="userInfo">{user.name}</div>
-                    <div className="contacts"><Contacts /></div>
+                    <Contacts onSelectContact={setSelectedContact} />
                 </div>
                 
-                <Chat />
+                <Chat contact={selectedContact} />
             </div>
         </>
     )

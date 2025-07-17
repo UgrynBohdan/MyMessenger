@@ -6,6 +6,7 @@ body, html {
   background-color: #f9f9f9;
   color: #222;
   line-height: 1.5;
+  height: 92.001vh;
 
    /* 🧨 це блокує прокрутку */
   /* overflow: hidden; */

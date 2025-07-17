@@ -8,7 +8,7 @@ export async function selectAllUsers(): Promise<QueryResult> {
 
 export async function selectUserContacts(user_id: number): Promise<QueryResult> {
     const [rows] = await pool.execute(`
-            SELECT contacts.id as contact_id, users.name
+            SELECT contacts.contact_id as contact_id, users.name
             FROM contacts
                 JOIN users ON contacts.contact_id = users.id
             WHERE
