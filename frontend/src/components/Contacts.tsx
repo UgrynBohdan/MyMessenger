@@ -13,6 +13,7 @@ function Contacts({ onSelectContact }: { onSelectContact: (c: IUserContacts) => 
     const [errorNewContact, setErrorNewContact] = useState('')
     const [reloadContacts, setReloadContacts] = useState(false)
 
+
     useEffect(() => {
         axios.get(`${userServiceUrl}/contacts`, { headers: { Authorization: `Bearer ${token}` } })
         .then((res) => {
@@ -47,8 +48,15 @@ function Contacts({ onSelectContact }: { onSelectContact: (c: IUserContacts) => 
                 console.error('❌ Помилка сервера:', err.response.data);
                 if ((err.response.data.message as string).startsWith('Duplicate entry ')) {
                     setErrorNewContact('У вас вже є цей контакт!')
+                    // setTimeout(() => {
+                    //     setErrorNewContact('')
+                    // }, 3000)
+
                 } else {
                     setErrorNewContact(err.response.data.message)
+                    // setTimeout(() => {
+                    //     setErrorNewContact('')
+                    // }, 5000)
                 }
             } else {
                 console.error('❌ Мережева помилка:', err.message)

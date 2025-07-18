@@ -6,6 +6,7 @@ function Chat({ contact }: { contact: IUserContacts | null }) {
     const [messages, setMessages] = useState<string[]>([])
     const messagesEndRef = useRef<HTMLDivElement | null>(null);
     const chatServiceUrl = import.meta.env.VITE_CHAT_SERVICE_URL
+    const [userMessage, setUserMessage] = useState('')
 
     const token = localStorage.getItem('token')
     const user = JSON.parse(localStorage.getItem('user') as string)
@@ -14,7 +15,7 @@ function Chat({ contact }: { contact: IUserContacts | null }) {
         // getMessages()
         // Кожного разу при зміні messages — скролимо до низу
         messagesEndRef.current?.scrollIntoView({ behavior: 'instant' });
-    }, [/* messages */]);
+    }, [messages])
 
     if (!contact) return (
         <div className="chatWithNone">
@@ -23,11 +24,9 @@ function Chat({ contact }: { contact: IUserContacts | null }) {
     )
 
     const getMessages = () => {
-        console.log(user.id, contact.contact_id);
-        
-        axios.get(`${chatServiceUrl}/messages/${user.id}/${contact.contact_id}`, { headers: { Authorization: `Bearer ${token}` } })
+        axios.get(`${chatServiceUrl}/messages/${user.id}/${(contact as any).contact_id}`, { headers: { Authorization: `Bearer ${token}` } })
         .then((res) => {
-            console.log('✅ Дані успішно отримано', res.data)
+            console.log('✅ Дані отримано', res.data)
             setMessages(res.data)
         })
         .catch((err) => {
@@ -37,11 +36,36 @@ function Chat({ contact }: { contact: IUserContacts | null }) {
                 console.error('❌ Мережева помилка:', err.message)
             }
         })
+        .finally(() => {
+            // setTimeout(() => {
+            //     getMessages()
+            // }, 5000)
+        })
     }
 
     const sendMessage = (e: React.FormEvent) => {
         e.preventDefault()
-        getMessages()
+        
+        const messageSendToContact = {
+            from: user.id,
+            to: contact.contact_id,
+            text: userMessage
+        }
+        axios.post(`${chatServiceUrl}/messages`, messageSendToContact, { headers: { Authorization: `Bearer ${token}` } })
+        .then((res) => {
+            console.log('✅ Повідомлення надіслано', res.data)
+            setUserMessage('')
+        })
+        .catch((err) => {
+            if (err.response) {
+                console.error('❌ Помилка сервера:', err.response.data)
+            } else {
+                console.error('❌ Мережева помилка:', err.message)
+            }
+        })
+        .finally(() => {
+            getMessages()
+        })
     }
 
     return (
@@ -73,7 +97,11 @@ function Chat({ contact }: { contact: IUserContacts | null }) {
             </div>
 
             <form className='inputLine' onSubmit={sendMessage}>
-                <input placeholder='Текст...' />
+                <input
+                    placeholder='Текст...'
+                    onChange={text => setUserMessage(text.target.value)}
+                    value={userMessage}
+                />
                 <button type='submit'>Надіслати</button>
             </form>
         </div>
