@@ -4,7 +4,7 @@ import '../styles/Profile.css'
 import { useNavigate } from "react-router-dom"
 import axios from "axios"
 import Contacts from "../components/Contacts"
-import Chat from "../components/Chat"
+import Chat from "../components/Chat/Chat"
 
 function Profile() {
     const navigate = useNavigate()
