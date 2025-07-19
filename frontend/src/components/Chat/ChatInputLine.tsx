@@ -2,7 +2,9 @@ import axios from "axios"
 import { useState } from "react"
 
 
-function ChatInputLine({ contact }: { contact: IUserContacts }) {
+function ChatInputLine(
+    { contact, getMessages }: { contact: IUserContacts, getMessages: () => void }
+) {
     const [userMessage, setUserMessage] = useState('')
 
     const chatServiceUrl = import.meta.env.VITE_CHAT_SERVICE_URL
@@ -22,6 +24,7 @@ function ChatInputLine({ contact }: { contact: IUserContacts }) {
         .then((res) => {
             console.log('✅ Повідомлення надіслано', res.data)
             setUserMessage('')
+            getMessages()
         })
         .catch((err) => {
             if (err.response) {

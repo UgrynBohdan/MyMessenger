@@ -17,7 +17,7 @@ function ChatWithContact(
         <div className='chatWithContact'>
             {messages.map((msg, i) => (
                 <div key={i} className='messagesWrapper'>
-                    {user.id === msg.from ? (
+                    {user.id === Number(msg.from) ? (
                         <>
                             <p className='userMessageHeader'>{user.name}:</p>
                             <p className='userMessage'>{msg.text}</p>
