@@ -1,5 +1,5 @@
 import WebSocket from 'ws'
-import Auth from '../websocket/auth'
+import Auth from '../websocket/Auth'
 import Message from '../websocket/Message'
 import { Server } from 'http'
 
@@ -40,7 +40,12 @@ function WebSocketServer (PORT: number, HOST: string, server: Server) {
 
                         if (typeof from !== "number" || typeof to !== "number" || typeof text !== "string") {
                             ws.send(JSON.stringify({ error: "Невірні дані повідомлення" }))
-                            return
+                            break
+                        }
+
+                        if (!clients.has(from)) {
+                            ws.send(JSON.stringify({ error: "Таке з'єднання не зареєстроване" }))
+                            break
                         }
 
                         try {
