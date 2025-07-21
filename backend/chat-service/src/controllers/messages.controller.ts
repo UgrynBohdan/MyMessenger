@@ -21,7 +21,7 @@ export async function getUsersMessages(req: Request, res: Response) {
     const { user1, user2 } = req.params
 
     try {
-        const messages = await messagesRepository.findUsersMessages(user1, user2)
+        const messages = await messagesRepository.findUsersMessages(Number(user1), Number(user2))
         res.json(messages)
     } catch (err) {
         console.error(err)
