@@ -1,5 +1,5 @@
 export interface IMessage {
-  from: string;
-  to: string;
+  from: number;
+  to: number;
   text: string;
 }

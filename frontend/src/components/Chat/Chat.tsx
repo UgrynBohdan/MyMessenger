@@ -41,7 +41,7 @@ function Chat({ contact }: { contact: IUserContacts | null }) {
 
             <ChatWithContact contact={contact} messages={messages} />
 
-            <ChatInputLine contact={contact} getMessages={getMessages} />
+            <ChatInputLine contact={contact} />
         </div>
     )
 }
