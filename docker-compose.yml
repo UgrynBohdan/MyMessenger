@@ -4,53 +4,57 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - SERVER_PORT: 3000
-      - SERVER_HOST: 127.0.0.1
-      - DB_HOST: mysql
-      - DB_USER: root
-      - DB_PASSWORD: 12345678
-      - DB_DATABASE: messenger
+      SERVER_PORT: 3000
+      SERVER_HOST: 0.0.0.0
+      DB_HOST: mysql
+      DB_USER: root
+      DB_PASSWORD: 12345678
+      DB_DATABASE: messenger
     depends_on:
       - mysql
+
   user-service:
     build: ./backend/user-service
     ports:
       - "3001:3001"
     environment:
-      - SERVER_PORT: 3001
-      - SERVER_HOST: localhost
-      - DB_HOST: mysql
-      - DB_USER: root
-      - DB_PASSWORD: 12345678
-      - DB_DATABASE: messenger
+      SERVER_PORT: 3001
+      SERVER_HOST: 0.0.0.0
+      DB_HOST: mysql
+      DB_USER: root
+      DB_PASSWORD: 12345678
+      DB_DATABASE: messenger
     depends_on:
       - mysql
+
   chat-service:
     build: ./backend/chat-service
     ports:
       - "3002:3002"
     environment:
-      - MONGO_HOST: mongodb
-      - MONGO_PORT: 27017
-      - MONGO_USERNAME: admin
-      - MONGO_PASSWORD: adminpass
-      - SERVER_HOST: localhost
-      - SERVER_PORT: 3002
+      MONGO_HOST: mongodb
+      MONGO_PORT: 27017
+      MONGO_USERNAME: admin
+      MONGO_PASSWORD: adminpass
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: 3002
     depends_on:
       - mongodb
+
   frontend:
     build: ./frontend
     ports:
       - "5173:5173"
     environment:
-      - VITE_AUTH_SERVICE_URL: http://localhost:3000
-      - VITE_USER_SERVICE_URL: http://localhost:3001
-      - VITE_CHAT_SERVICE_URL: http://localhost:3002
-      - VITE_CHAT_SERVICE_WS_URL: ws://localhost:3002
+      VITE_AUTH_SERVICE_URL: http://auth-service:3000
+      VITE_USER_SERVICE_URL: http://user-service:3001
+      VITE_CHAT_SERVICE_URL: http://chat-service:3002
+      VITE_CHAT_SERVICE_WS_URL: ws://chat-service:3002
     depends_on:
       - auth-service
       - user-service
       - chat-service
+
   mysql:
     image: mysql:8
     container_name: mysql
@@ -58,12 +62,11 @@ services:
     ports:
       - "3306:3306"
     environment:
-      MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: messenger
-      MYSQL_USER: root
-      MYSQL_PASSWORD: 12345678
+      MYSQL_ROOT_PASSWORD: 12345678
     volumes:
       - mysql_data:/var/lib/mysql
+      - ./mysql.sql:/docker-entrypoint-initdb.d/mysql.sql:ro
 
   mongodb:
     image: mongo:6

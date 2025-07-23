@@ -3,7 +3,7 @@ CREATE TABLE users (
     name VARCHAR(128) NOT NULL,
     email VARCHAR(128) NOT NULL UNIQUE,
     password VARCHAR(128) NOT NULL,
-    role VARCHAR(64) NOT NULL DEFAULT 'user',
+    role VARCHAR(64) NOT NULL DEFAULT 'user'
 );
 
 CREATE TABLE contacts (

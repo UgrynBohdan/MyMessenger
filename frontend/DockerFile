@@ -23,4 +23,4 @@ RUN npm install -g serve
 COPY --from=builder /app/dist /app/dist
 
 # Запускаємо статичний сервер
-CMD ["serve", "-s", "dist", "-l", "3000"]
+CMD ["serve", "-s", "dist", "-l", "5173"]
