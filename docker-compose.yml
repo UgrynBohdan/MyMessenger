@@ -1,0 +1,9 @@
+services:
+  auth-service:
+    build: ./backend/auth-service
+    ports:
+      - "3000:3000"
+    environment:
+      - name=value
+    depends_on:
+      - 
