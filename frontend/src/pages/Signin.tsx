@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import '../styles/Auth.css'
-import axios from 'axios';
+import axios, { type AxiosResponse } from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
 
 function SignIn() {
@@ -14,7 +14,7 @@ function SignIn() {
 
     const navigate = useNavigate()
 
-    const signIn = (e: React.FormEvent) => {
+    const signIn = async (e: React.FormEvent) => {
         e.preventDefault();
         if (userPassword !== passwordConfirm) {
             setErrorMessage('Паролі не співпадають!');
@@ -27,17 +27,22 @@ function SignIn() {
             password: userPassword
         };
 
+        console.log(userData)
+
         const authServiceUrl = import.meta.env.VITE_AUTH_SERVICE_URL
-        axios.post(`${authServiceUrl}/users/signin`, userData)
-        .then(res => {
+
+        try {
+            console.log('Сервіс❤❌🤣😍🙌😁🤦‍♀️🤦‍♂️', authServiceUrl)
+            
+            const res: AxiosResponse = await axios.post(`${authServiceUrl}/users/signin`, userData)
             localStorage.setItem('token', res.data.token)
             localStorage.setItem('user', JSON.stringify(res.data.user))
 
             console.log('✅ Реєстрація успішна:', res.data)
 
             navigate('/profile')
-        })
-        .catch(err => {
+
+        } catch (err: any) {
             if (err.response) {
                 console.error('❌ Помилка сервера:', err.response.data);
                 if (err.response.data.message.startsWith('Duplicate entry ')) {
@@ -46,7 +51,7 @@ function SignIn() {
             } else {
                 console.error('❌ Мережева помилка:', err.message);
             }
-        })
+        }
     }
 
     return (

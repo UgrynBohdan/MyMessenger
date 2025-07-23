@@ -41,22 +41,15 @@ function Contacts({ onSelectContact }: { onSelectContact: (c: IUserContacts) => 
         .then((res) => {
             console.log('✅ Контакт додано', res.data)
             setErrorNewContact('')
-            setReloadContacts(prev => !prev); // перезапускає useEffect
+            setReloadContacts(prev => !prev) // перезапускає useEffect
         })
         .catch((err) => {
             if (err.response) {
                 console.error('❌ Помилка сервера:', err.response.data);
                 if ((err.response.data.message as string).startsWith('Duplicate entry ')) {
                     setErrorNewContact('У вас вже є цей контакт!')
-                    // setTimeout(() => {
-                    //     setErrorNewContact('')
-                    // }, 3000)
-
                 } else {
                     setErrorNewContact(err.response.data.message)
-                    // setTimeout(() => {
-                    //     setErrorNewContact('')
-                    // }, 5000)
                 }
             } else {
                 console.error('❌ Мережева помилка:', err.message)
@@ -79,12 +72,16 @@ function Contacts({ onSelectContact }: { onSelectContact: (c: IUserContacts) => 
             </form>
             
             <div className="contactsList">
-                {userContacts.map(contact => (
-                    <button key={contact.contact_id} className="contactCard" onClick={() => onSelectContact(contact)}>
-                        <p></p>
-                        <h3 className="contactCardName">{contact.name}</h3>
-                    </button>
-                ))}
+                {userContacts ? (
+                    userContacts.map(contact => (
+                        <button key={contact.contact_id} className="contactCard" onClick={() => onSelectContact(contact)}>
+                            <p></p>
+                            <h3 className="contactCardName">{contact.name}</h3>
+                        </button>
+                    ))) : (
+                        <p>Loading contacts...</p>
+                    )
+                }
             </div>
 
         </div>
