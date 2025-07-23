@@ -39,9 +39,9 @@ function Chat({ contact }: { contact: IUserContacts | null }) {
         <div className="chat">
             <ChatHeader contact={contact} getMessages={getMessages} />
 
-            <ChatWithContact contact={contact} messages={messages} />
+            <ChatWithContact contact={contact} messages={messages} getMessages={getMessages} />
 
-            <ChatInputLine contact={contact} />
+            <ChatInputLine contact={contact} setMessages={setMessages} />
         </div>
     )
 }

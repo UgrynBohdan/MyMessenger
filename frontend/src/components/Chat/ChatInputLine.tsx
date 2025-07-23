@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react"
+import type { IMessage } from "./interfaces/IMessage"
 
 
 function ChatInputLine(
-    { contact }: { contact: IUserContacts }
+    { contact, setMessages }: { contact: IUserContacts, setMessages: React.Dispatch<React.SetStateAction<IMessage[]>> }
 ) {
     const [userMessage, setUserMessage] = useState('')
     const ws = useRef<WebSocket | null>(null);
@@ -24,7 +25,11 @@ function ChatInputLine(
         socket.onmessage = (event) => {
             const data = JSON.parse(event.data)
             console.log('📩 Отримано повідомлення:', data)
-
+            
+            if (data.type === 'message') {
+                const { from, to, text } = data
+                setMessages((prev) => [...prev, { from, to, text }])
+            }
         }
 
         socket.onerror = (err) => {
@@ -55,28 +60,6 @@ function ChatInputLine(
 
         setUserMessage('')
     }
-    // const sendMessage = (e: React.FormEvent) => {
-    //     e.preventDefault()
-        
-    //     const messageSendToContact = {
-    //         from: user.id,
-    //         to: contact.contact_id,
-    //         text: userMessage
-    //     }
-    //     axios.post(`${chatServiceUrl}/messages`, messageSendToContact, { headers: { Authorization: `Bearer ${token}` } })
-    //     .then((res) => {
-    //         console.log('✅ Повідомлення надіслано', res.data)
-    //         setUserMessage('')
-    //         getMessages()
-    //     })
-    //     .catch((err) => {
-    //         if (err.response) {
-    //             console.error('❌ Помилка сервера:', err.response.data)
-    //         } else {
-    //             console.error('❌ Мережева помилка:', err.message)
-    //         }
-    //     })
-    // }
 
     return (
         <form className='inputLine' onSubmit={sendMessage}>

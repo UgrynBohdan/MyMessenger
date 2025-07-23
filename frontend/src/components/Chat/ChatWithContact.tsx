@@ -3,9 +3,19 @@ import type { IMessage } from "./interfaces/IMessage";
 
 
 function ChatWithContact(
-    { contact, messages }: { contact: IUserContacts, messages: IMessage[] }
+    { contact, messages, getMessages }: { contact: IUserContacts, messages: IMessage[], getMessages: () => void }
 ) {
     const messagesEndRef = useRef<HTMLDivElement | null>(null);
+
+    useEffect(() => {
+        getMessages(); // отримати одразу при завантаженні
+
+        const interval = setInterval(() => {
+        getMessages();
+        }, 20000); // кожні 20 секунди
+
+        return () => clearInterval(interval); // очищення при анмаунті
+    }, [contact.contact_id])
 
     useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'instant' })
