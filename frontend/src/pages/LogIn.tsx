@@ -1,6 +1,6 @@
 import { useState } from "react"
-import axios from "axios"
 import { Link, useNavigate } from "react-router-dom"
+import { authPostLogin } from "../apis/auth"
 
 
 function LogIn() {
@@ -11,32 +11,27 @@ function LogIn() {
 
     const navigate = useNavigate()
 
-    const logIn = (e: React.FormEvent) => {
+    const logIn = async (e: React.FormEvent) => {
         e.preventDefault();
-
-        const authServiceUrl = import.meta.env.VITE_AUTH_SERVICE_URL
 
         const userData = {
             email: userEmail,
             password: userPassword
         }
 
-        axios.post(`${authServiceUrl}/users/login`, userData)
-        .then(res => {
-            localStorage.setItem('token', res.data.token)
-            localStorage.setItem('user', JSON.stringify(res.data.user))
-
-            console.log('✅ Реєстрація успішна:', res.data)
-
-            navigate('/profile')
-        }).catch(err => {
+        try {
+            await authPostLogin(userData)
+            
+        } catch (err: any) {
             if (err.response) {
                 console.error('❌ Помилка сервера:', err.response.data)
                 setErrorMessage(err.response.data.message)
             } else {
                 console.error('❌ Мережева помилка:', err.message)
             }
-        })
+        }
+
+        navigate('/profile')
     }
 
     return (

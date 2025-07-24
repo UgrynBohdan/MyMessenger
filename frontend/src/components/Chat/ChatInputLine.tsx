@@ -8,7 +8,7 @@ function ChatInputLine(
     const [userMessage, setUserMessage] = useState('')
     const ws = useRef<WebSocket | null>(null);
 
-    const chatServiceUrl = import.meta.env.VITE_CHAT_SERVICE_WS_URL
+    const chatServiceUrl = import.meta.env.VITE_GATEWAY_ORIGIN
 
     const token = localStorage.getItem('token')
     const user = JSON.parse(localStorage.getItem('user') as string)

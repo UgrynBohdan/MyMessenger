@@ -4,7 +4,7 @@ import jwt from 'jsonwebtoken'
 import path from 'path'
 import fs from 'fs'
 
-import * as repositories from '../db/users.repositories'
+import * as repositories from '../db/auth.repositories'
 
 const PRIVATE_KEY = fs.readFileSync(path.join(__dirname, '../keys/private.pem'), 'utf8')
 

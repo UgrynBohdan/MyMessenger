@@ -5,19 +5,19 @@ dotenv.config()
 
 import * as errorMiddlewares from './middlewares/error';
 import loggerMiddleware from './middlewares/logger';
-import router from './routes/users.routes';
+import router from './routes/auth.routes';
 
 const app = express();
 app.use(express.json())
 
-// Дозволити доступ з клієнта (порт 5173)
+// Дозволити доступ з api-gateway (порт 8080)
 // app.use(cors({
-//   origin: 'http://localhost:5173',
+//   origin: process.env.GATEWAY_ORIGIN,
 //   credentials: true, // якщо потрібні cookie або токени
-// }));
+// }))
 
 // або просто для всіх:
-app.use(cors());
+app.use(cors())
 
 app.use(loggerMiddleware)
 

@@ -8,9 +8,9 @@ function Header() {
     const navigate = useNavigate()
 
     const exitUser = () => {
-        console.log('Дані очищено!');
+        console.log('Дані очищено!')
         localStorage.clear()
-        navigate('/');
+        navigate('/')
     }
 
     return(
@@ -32,6 +32,7 @@ function Header() {
                         <Link to='/login'><button>LogIn</button></Link>
                     </div>
                 }
+                <button onClick={exitUser}>Вийти</button>
             </div>
         </>
     )

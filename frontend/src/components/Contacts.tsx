@@ -1,11 +1,8 @@
 import { useEffect, useState } from "react"
 import '../styles/Contacts.css'
-import axios from "axios"
+import { userGetContacts, userPostContacts } from "../apis/user"
 
 function Contacts({ onSelectContact }: { onSelectContact: (c: IUserContacts) => void }) {
-    const token = localStorage.getItem('token')
-    const userServiceUrl = import.meta.env.VITE_USER_SERVICE_URL
-
     const [emailNewContact, setEmailNewContact] = useState('')
 
     const [userContacts, setUserContacts] = useState<IUserContacts[]>([])
@@ -13,23 +10,20 @@ function Contacts({ onSelectContact }: { onSelectContact: (c: IUserContacts) => 
     const [errorNewContact, setErrorNewContact] = useState('')
     const [reloadContacts, setReloadContacts] = useState(false)
 
-
     useEffect(() => {
-        axios.get(`${userServiceUrl}/contacts`, { headers: { Authorization: `Bearer ${token}` } })
-        .then((res) => {
-            console.log('✅ Контакти отримано', res.data)
-            setUserContacts(res.data.rows)
-        })
-        .catch((err) => {
+        userGetContacts()
+        .then((res) => setUserContacts(res.data.rows))
+        .catch((err: any) => {
             if (err.response) {
                 console.error('❌ Помилка сервера:', err.response.data);
             } else {
                 console.error('❌ Мережева помилка:', err.message);
             }
         })
+
     }, [reloadContacts])
 
-    const addUser = (e: React.FormEvent) => {
+    const addUser = async (e: React.FormEvent) => {
         e.preventDefault()
         
         const postData = {
@@ -37,13 +31,13 @@ function Contacts({ onSelectContact }: { onSelectContact: (c: IUserContacts) => 
         }
         console.log(postData);
 
-        axios.post(`${userServiceUrl}/contacts`, postData, { headers: { Authorization: `Bearer ${token}` } })
-        .then((res) => {
-            console.log('✅ Контакт додано', res.data)
+        try {
+            await userPostContacts(postData)
+
             setErrorNewContact('')
             setReloadContacts(prev => !prev) // перезапускає useEffect
-        })
-        .catch((err) => {
+
+        } catch (err: any) {
             if (err.response) {
                 console.error('❌ Помилка сервера:', err.response.data);
                 if ((err.response.data.message as string).startsWith('Duplicate entry ')) {
@@ -54,7 +48,7 @@ function Contacts({ onSelectContact }: { onSelectContact: (c: IUserContacts) => 
             } else {
                 console.error('❌ Мережева помилка:', err.message)
             }
-        })
+        }
     }
 
     return (

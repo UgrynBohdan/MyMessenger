@@ -1,4 +1,4 @@
-import pool from "../db/db"
+import pool from "./db"
 import { QueryResult, ResultSetHeader } from "mysql2"
 
 

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import '../styles/Auth.css'
-import axios, { type AxiosResponse } from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
+import { authPostSignin } from '../apis/auth';
 
 function SignIn() {
 
@@ -29,18 +29,8 @@ function SignIn() {
 
         console.log(userData)
 
-        const authServiceUrl = import.meta.env.VITE_AUTH_SERVICE_URL
-
         try {
-            console.log('Сервіс❤❌🤣😍🙌😁🤦‍♀️🤦‍♂️', authServiceUrl)
-            
-            const res: AxiosResponse = await axios.post(`${authServiceUrl}/users/signin`, userData)
-            localStorage.setItem('token', res.data.token)
-            localStorage.setItem('user', JSON.stringify(res.data.user))
-
-            console.log('✅ Реєстрація успішна:', res.data)
-
-            navigate('/profile')
+            await authPostSignin(userData)
 
         } catch (err: any) {
             if (err.response) {
@@ -52,6 +42,8 @@ function SignIn() {
                 console.error('❌ Мережева помилка:', err.message);
             }
         }
+
+        navigate('/profile')
     }
 
     return (
