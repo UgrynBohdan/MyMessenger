@@ -19,7 +19,7 @@ export async function authPostLogin(userData: IUserData): Promise<void> {
 export async function authPostSignin(userData: IUserData): Promise<void> {
     const authServiceUrl = import.meta.env.VITE_GATEWAY_ORIGIN
 
-    const res = await axios.post(`${authServiceUrl}/users/signin`, userData)
+    const res = await axios.post(`${authServiceUrl}/auth/signin`, userData)
     
     localStorage.setItem('token', res.data.token)
     localStorage.setItem('user', JSON.stringify(res.data.user))
