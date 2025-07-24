@@ -19,6 +19,6 @@ export function errorMiddleware(err: CustomError, req: Request, res: Response, n
 
 export function notFoundMiddleware(req: Request, res: Response): void {
     res.status(404).json({
-        message: `Маршрут [${req.method}] ${req.originalUrl} не знайдено`
+        message: `Сервіс за маршрутом [${req.method}] ${req.originalUrl} не знайдено`
     });
 }

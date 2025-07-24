@@ -8,7 +8,7 @@ export async function userGetContacts(): Promise<AxiosResponse> {
     const token = localStorage.getItem('token')
     const userServiceUrl = import.meta.env.VITE_GATEWAY_ORIGIN
 
-    const res: AxiosResponse = await axios.get(`${userServiceUrl}/contacts`, { headers: { Authorization: `Bearer ${token}` } })
+    const res: AxiosResponse = await axios.get(`${userServiceUrl}/user/contacts`, { headers: { Authorization: `Bearer ${token}` } })
     
     console.log('✅ Контакти отримано', res.data)
     

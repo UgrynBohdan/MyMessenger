@@ -8,6 +8,6 @@ const router = Router()
 // router.post('/messages', authMiddleware, messagesController.postNewMessage)
 
 // GET /messages/:user1/:user2
-router.get('messages/:user1/:user2', authMiddleware, messagesController.getUsersMessages)
+router.get('/messages/:user1/:user2', authMiddleware, messagesController.getUsersMessages)
 
 export default router
