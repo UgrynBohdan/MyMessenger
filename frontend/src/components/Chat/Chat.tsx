@@ -8,7 +8,7 @@ import { chatGetMessages } from '../../apis/chat';
 import type { AxiosResponse } from 'axios';
 
 function Chat({ selectedContact }: { selectedContact: IUserContacts | null }) {
-    const [userContactsMessages, setUserContactsMessages] = useState<Map<IUserContacts, IMessage[]>>(new Map())
+    const [userContactsMessages, setUserContactsMessages] = useState<Map<number, IMessage[]>>(new Map())
 
     if (!selectedContact) return (
         <div className="chatWithNone">
@@ -23,7 +23,7 @@ function Chat({ selectedContact }: { selectedContact: IUserContacts | null }) {
             const res: AxiosResponse = await chatGetMessages(user.id, selectedContact.contact_id)
             setUserContactsMessages(prev => {
                 const newMap = new Map(prev) // копія, щоб React зрозумів, що це новий об'єкт
-                newMap.set(selectedContact, res.data) // оновлюємо потрібний елемент
+                newMap.set(selectedContact.contact_id, res.data) // оновлюємо потрібний елемент
                 return newMap
             })
             // setMessages(res.data)
@@ -40,7 +40,7 @@ function Chat({ selectedContact }: { selectedContact: IUserContacts | null }) {
         <div className="chat">
             <ChatHeader selectedContact={selectedContact} getMessages={getMessages} />
 
-            <ChatWithContact selectedContact={selectedContact} messages={userContactsMessages.get(selectedContact)} getMessages={getMessages} />
+            <ChatWithContact selectedContact={selectedContact} messages={userContactsMessages.get(selectedContact.contact_id)} getMessages={getMessages} />
 
             <ChatInputLine selectedContact={selectedContact} setUserContactsMessages={setUserContactsMessages} />
         </div>
