@@ -7,10 +7,10 @@ import type { IMessage } from './interfaces/IMessage';
 import { chatGetMessages } from '../../apis/chat';
 import type { AxiosResponse } from 'axios';
 
-function Chat({ contact }: { contact: IUserContacts | null }) {
-    const [messages, setMessages] = useState<IMessage[]>([])
+function Chat({ selectedContact }: { selectedContact: IUserContacts | null }) {
+    const [userContactsMessages, setUserContactsMessages] = useState<Map<IUserContacts, IMessage[]>>(new Map())
 
-    if (!contact) return (
+    if (!selectedContact) return (
         <div className="chatWithNone">
             <p>Виберіть контакт</p>
         </div>
@@ -20,8 +20,13 @@ function Chat({ contact }: { contact: IUserContacts | null }) {
 
     const getMessages = async () => {
         try {
-            const res: AxiosResponse = await chatGetMessages(user.id, contact.contact_id)
-            setMessages(res.data)
+            const res: AxiosResponse = await chatGetMessages(user.id, selectedContact.contact_id)
+            setUserContactsMessages(prev => {
+                const newMap = new Map(prev) // копія, щоб React зрозумів, що це новий об'єкт
+                newMap.set(selectedContact, res.data) // оновлюємо потрібний елемент
+                return newMap
+            })
+            // setMessages(res.data)
         } catch (err: any) {
             if (err.response) {
                 console.error('❌ Помилка сервера:', err.response.data)
@@ -33,11 +38,11 @@ function Chat({ contact }: { contact: IUserContacts | null }) {
 
     return (
         <div className="chat">
-            <ChatHeader contact={contact} getMessages={getMessages} />
+            <ChatHeader selectedContact={selectedContact} getMessages={getMessages} />
 
-            <ChatWithContact contact={contact} messages={messages} getMessages={getMessages} />
+            <ChatWithContact selectedContact={selectedContact} messages={userContactsMessages.get(selectedContact)} getMessages={getMessages} />
 
-            <ChatInputLine contact={contact} setMessages={setMessages} />
+            <ChatInputLine selectedContact={selectedContact} setUserContactsMessages={setUserContactsMessages} />
         </div>
     )
 }

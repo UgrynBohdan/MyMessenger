@@ -1,12 +1,12 @@
 
 
 function ChatHeader(
-    { contact, getMessages }: { contact: IUserContacts, getMessages: () => void }
+    { selectedContact, getMessages }: { selectedContact: IUserContacts, getMessages: () => void }
 ) {
 
     return (
         <div className='chatHeader'>
-            <h3>Чат з {contact.name}</h3>
+            <h3>Чат з {selectedContact.name}</h3>
             <button onClick={getMessages}>Refresh</button>
         </div>
     )

@@ -32,7 +32,7 @@ function Header() {
                         <Link to='/login'><button>LogIn</button></Link>
                     </div>
                 }
-                <button onClick={exitUser}>Вийти</button>
+                {/* <button onClick={exitUser}>Вийти</button> */}
             </div>
         </>
     )

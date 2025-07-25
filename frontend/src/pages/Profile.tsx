@@ -8,15 +8,17 @@ import Chat from "../components/Chat/Chat"
 function Profile() {
     const navigate = useNavigate()
     const [selectedContact, setSelectedContact] = useState<IUserContacts | null>(null)
-    const user = JSON.parse(localStorage.getItem('user') as string)
 
     useEffect(() => {
         const token = localStorage.getItem('token')
+        
         if (!token) {
             navigate('/signin', { replace: true })
             return
         }
     }, [])
+
+    const user = JSON.parse(localStorage.getItem('user') as string)
 
     return (
         <>
@@ -24,11 +26,11 @@ function Profile() {
 
             <div className="profile">
                 <div className="left">
-                    <div className="userInfo">{user.name}</div>
+                    <div className="userInfo">{user?.name}</div>
                     <Contacts onSelectContact={setSelectedContact} />
                 </div>
                 
-                <Chat contact={selectedContact} />
+                <Chat selectedContact={selectedContact} />
             </div>
         </>
     )

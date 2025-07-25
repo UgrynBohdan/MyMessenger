@@ -3,7 +3,7 @@ import type { IMessage } from "./interfaces/IMessage"
 
 
 function ChatInputLine(
-    { contact, setMessages }: { contact: IUserContacts, setMessages: React.Dispatch<React.SetStateAction<IMessage[]>> }
+    { selectedContact, setUserContactsMessages }: { selectedContact: IUserContacts, setUserContactsMessages: React.Dispatch<React.SetStateAction<Map<IUserContacts, IMessage[]>>> }
 ) {
     const [userMessage, setUserMessage] = useState('')
     const ws = useRef<WebSocket | null>(null);
@@ -28,7 +28,13 @@ function ChatInputLine(
             
             if (data.type === 'message') {
                 const { from, to, text } = data
-                setMessages((prev) => [...prev, { from, to, text }])
+
+                setUserContactsMessages(prev => {
+                    const newMap = new Map(prev) // копія, щоб React зрозумів, що це новий об'єкт
+                    const oldMessages = newMap.get(selectedContact) || [] // якщо нема — беремо порожній масив
+                    newMap.set(selectedContact, [...oldMessages, { from, to, text }]) // додаємо нове повідомлення
+                    return newMap
+                })
             }
         }
 
@@ -54,7 +60,7 @@ function ChatInputLine(
         ws.current.send(JSON.stringify({
             type: 'message',
             from: user.id,
-            to: contact.contact_id,
+            to: selectedContact.contact_id,
             text: userMessage
         }))
 
