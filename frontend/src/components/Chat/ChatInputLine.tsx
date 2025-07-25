@@ -6,7 +6,8 @@ function ChatInputLine(
     { selectedContact, setUserContactsMessages }: { selectedContact: IUserContacts, setUserContactsMessages: React.Dispatch<React.SetStateAction<Map<number, IMessage[]>>> }
 ) {
     const [userMessage, setUserMessage] = useState('')
-    const ws = useRef<WebSocket | null>(null);
+    const [inputError, setInputError] = useState('Текст...')
+    const ws = useRef<WebSocket | null>(null)
 
     const chatServiceUrl = import.meta.env.VITE_GATEWAY_ORIGIN
 
@@ -37,6 +38,9 @@ function ChatInputLine(
                     newMap.set(contactId, [...oldMessages, { from, to, text }]) // додаємо нове повідомлення
                     return newMap
                 })
+            } else if (data.error) {
+                console.error(data.error)
+                setInputError(data.error)
             }
         }
 
@@ -72,8 +76,11 @@ function ChatInputLine(
     return (
         <form className='inputLine' onSubmit={sendMessage}>
             <input
-                placeholder='Текст...'
-                onChange={text => setUserMessage(text.target.value)}
+                placeholder={inputError}
+                onChange={text => {
+                    setUserMessage(text.target.value)
+                    setInputError('Текст...')
+                }}
                 value={userMessage}
             />
             <button type='submit'>Надіслати</button>

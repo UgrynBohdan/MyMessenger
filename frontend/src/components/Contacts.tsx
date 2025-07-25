@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react"
 import '../styles/Contacts.css'
 import { userGetContacts, userPostContacts } from "../apis/user"
+import { useNavigate } from "react-router-dom"
 
 function Contacts({ onSelectContact }: { onSelectContact: (c: IUserContacts) => void }) {
     const [emailNewContact, setEmailNewContact] = useState('')
+
+    const navigate = useNavigate()
 
     const [userContacts, setUserContacts] = useState<IUserContacts[]>([])
 
@@ -15,9 +18,16 @@ function Contacts({ onSelectContact }: { onSelectContact: (c: IUserContacts) => 
         .then((res) => setUserContacts(res.data.rows))
         .catch((err: any) => {
             if (err.response) {
-                console.error('❌ Помилка сервера:', err.response.data);
+                if (err.response.data.message === 'Invalid token') {
+                    console.error('❌ Invalid token!')
+                    localStorage.clear()
+                    console.log('Дані очищено!')
+                    navigate('/signin', { replace: true })
+                    return
+                }
+                console.error('❌ Помилка сервера:', err.response.data)
             } else {
-                console.error('❌ Мережева помилка:', err.message);
+                console.error('❌ Мережева помилка:', err.message)
             }
         })
 

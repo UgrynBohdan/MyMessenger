@@ -39,19 +39,24 @@ function WebSocketServer (PORT: number, HOST: string, server: Server) {
                         const { from, to, text } = data
 
                         if (typeof from !== "number" || typeof to !== "number" || typeof text !== "string") {
-                            ws.send(JSON.stringify({ error: "Невірні дані повідомлення" }))
+                            ws.send(JSON.stringify({ error: "❌ Невірні дані повідомлення!" }))
+                            break
+                        }
+
+                        if (text === '') {
+                            ws.send(JSON.stringify({ error: "❌ Повідомлення порожнє!" }))
                             break
                         }
 
                         if (!clients.has(from)) {
-                            ws.send(JSON.stringify({ error: "Таке з'єднання не зареєстроване" }))
+                            ws.send(JSON.stringify({ error: "❌ Таке з'єднання не зареєстровано!" }))
                             break
                         }
 
                         try {
                             Message(from, to, text, clients)
                         } catch (err) {
-                            ws.send(JSON.stringify({ message: 'Помилка при збереженні повідомлення' }))
+                            ws.send(JSON.stringify({ error: '❌ Помилка при збереженні повідомлення!' }))
                             throw `Message error: ${err}`
                         }
 
