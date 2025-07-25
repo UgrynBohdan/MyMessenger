@@ -1,13 +1,12 @@
-version: "3.8"
-
 services:
   auth-service:
     build: ./backend/auth-service
     ports:
       - "${AUTH_PORT}:${AUTH_PORT}"
     environment:
-      SERVER_PORT: ${AUTH_PORT}
-      SERVER_HOST: ${AUTH_HOST}
+      AUTH_PORT: ${AUTH_PORT}
+      AUTH_HOST: ${AUTH_HOST}
+
       DB_HOST: ${DB_HOST}
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
@@ -20,8 +19,9 @@ services:
     ports:
       - "${USER_PORT}:${USER_PORT}"
     environment:
-      SERVER_PORT: ${USER_PORT}
-      SERVER_HOST: ${USER_HOST}
+      USER_PORT: ${USER_PORT}
+      USER_HOST: ${USER_HOST}
+
       DB_HOST: ${DB_HOST}
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
@@ -34,30 +34,37 @@ services:
     ports:
       - "${CHAT_PORT}:${CHAT_PORT}"
     environment:
+      CHAT_PORT: ${CHAT_PORT}
+      CHAT_HOST: ${CHAT_HOST}
+
       MONGO_HOST: ${MONGO_HOST}
       MONGO_PORT: ${MONGO_PORT}
       MONGO_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
       MONGO_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
-      SERVER_HOST: ${CHAT_HOST}
-      SERVER_PORT: ${CHAT_PORT}
     depends_on:
       - mongodb
 
-  # apiGateway-service:
+  api-gateway-service:
+    build: ./backend/api-gateway-service
+    ports:
+      - "${API_GATEWAY_PORT}:${API_GATEWAY_PORT}"
+    environment:
+      API_GATEWAY_PORT: ${API_GATEWAY_PORT}
+
+      AUTH_SERVICE_URL: ${AUTH_SERVICE_URL}
+      USER_SERVICE_URL: ${USER_SERVICE_URL}
+      CHAT_SERVICE_URL: ${CHAT_SERVICE_URL}
+    depends_on:
+      - auth-service
+      - user-service
+      - chat-service
 
   frontend:
     build: ./frontend
     ports:
       - "5173:5173"
-    environment:
-      VITE_AUTH_SERVICE_URL: ${VITE_AUTH_SERVICE_URL}
-      VITE_USER_SERVICE_URL: ${VITE_USER_SERVICE_URL}
-      VITE_CHAT_SERVICE_URL: ${VITE_CHAT_SERVICE_URL}
-      VITE_CHAT_SERVICE_WS_URL: ${VITE_CHAT_SERVICE_WS_URL}
     depends_on:
-      - auth-service
-      - user-service
-      - chat-service
+      - api-gateway-service
 
   mysql:
     image: mysql:8
@@ -87,9 +94,3 @@ services:
 volumes:
   mysql_data:
   mongo_data:
-
-    # Frontend (Vite)
-    # VITE_AUTH_SERVICE_URL=http://auth-service:3000
-    # VITE_USER_SERVICE_URL=http://user-service:3001
-    # VITE_CHAT_SERVICE_URL=http://chat-service:3002
-    # VITE_CHAT_SERVICE_WS_URL=ws://chat-service:3002

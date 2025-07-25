@@ -12,7 +12,7 @@ COPY . .
 
 # Компілюємо TypeScript → JavaScript
 RUN npm run build
-COPY ./src/keys ./dist/keys
+# COPY ./src/keys ./dist/keys
 
 # Етап 2: запуск (production)
 FROM node:20-alpine
