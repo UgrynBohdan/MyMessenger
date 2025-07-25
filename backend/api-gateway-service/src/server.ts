@@ -36,6 +36,8 @@ app.use(notFoundMiddleware)
 // 👂 Обробка WebSocket апгрейдів
 server.on('upgrade', chatProxy.upgrade) // <<< це критично для WS
 
-server.listen(process.env.PORT, () => {
-  console.log(`🚪 API Gateway is running on port ${process.env.PORT}`)
+const PORT = Number(process.env.API_GATEWAY_PORT)
+
+server.listen(PORT, () => {
+  console.log(`🚪 API Gateway is running on port ${PORT}`)
 })

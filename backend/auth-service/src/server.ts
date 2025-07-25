@@ -37,8 +37,8 @@ app.use(errorMiddlewares.notFoundMiddleware)
 app.use(errorMiddlewares.errorMiddleware)
 
 
-const PORT = Number(process.env.SERVER_PORT)
-const HOST = process.env.SERVER_HOST as string
+const PORT = Number(process.env.AUTH_PORT)
+const HOST = process.env.AUTH_HOST as string
 app.listen(PORT, HOST, () => {
     console.log(`Сервер працює на http://${HOST}:${PORT}`);
 });

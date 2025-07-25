@@ -24,8 +24,8 @@ app.use(contactsRouter)
 app.use(errorMiddlewares.notFoundMiddleware)
 app.use(errorMiddlewares.errorMiddleware)
 
-const PORT = Number(process.env.SERVER_PORT)
-const HOST = process.env.SERVER_HOST as string
+const PORT = Number(process.env.USER_PORT)
+const HOST = process.env.AUTH_HOST as string
 app.listen(PORT, HOST, () => {
     console.log(`Сервер доступний за адресою: http://${HOST}:${PORT}`)
 })
