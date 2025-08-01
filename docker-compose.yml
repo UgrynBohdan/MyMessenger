@@ -1,6 +1,7 @@
 services:
   auth-service:
     build: ./backend/auth-service
+    image: ugrynbogdan/mymessenger-auth-service:latest
     ports:
       - "${AUTH_PORT}:${AUTH_PORT}"
     environment:
@@ -16,6 +17,7 @@ services:
 
   user-service:
     build: ./backend/user-service
+    image: ugrynbogdan/mymessenger-user-service:latest
     ports:
       - "${USER_PORT}:${USER_PORT}"
     environment:
@@ -31,6 +33,7 @@ services:
 
   chat-service:
     build: ./backend/chat-service
+    image: ugrynbogdan/mymessenger-chat-service:latest
     ports:
       - "${CHAT_PORT}:${CHAT_PORT}"
     environment:
@@ -46,6 +49,7 @@ services:
 
   api-gateway-service:
     build: ./backend/api-gateway-service
+    image: ugrynbogdan/mymessenger-api-gateway-service:latest
     ports:
       - "${API_GATEWAY_PORT}:${API_GATEWAY_PORT}"
     environment:
@@ -61,6 +65,7 @@ services:
 
   frontend:
     build: ./frontend
+    image: ugrynbogdan/mymessenger-frontend:latest
     ports:
       - "5173:5173"
     depends_on:
