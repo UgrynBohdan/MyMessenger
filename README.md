@@ -66,7 +66,7 @@ The system is composed of the following microservices:
 
 ## 🚀 Getting Started
 
-### 🧪 Try It with Docker (No Build Required)
+### 🧪 Try It with Docker (No Build Required, Recommended)
 
 To quickly try **MyMessenger** without building the services locally, simply run:
 
